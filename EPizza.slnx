@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/" />
+  <Folder Name="/src/Backend/API/">
+    <Project Path="EPizza.API/EPizza.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Backend/Application/">
+    <Project Path="EPizza.Application/EPizza.Application.csproj" Id="0fe5a39a-fd10-4105-afd9-c1719d6aa382" />
+  </Folder>
+  <Folder Name="/src/Backend/Domain/">
+    <Project Path="EPizza.Domain/EPizza.Domain.csproj" Id="d4fe0af0-7bcc-4115-a321-a06644dbcaad" />
+  </Folder>
+  <Folder Name="/src/Backend/Infrastructure/">
+    <Project Path="EPizza.Infrastructure/EPizza.Infrastructure.csproj" Id="a82893b0-d62e-4abb-b822-057f77e0fa3d" />
+  </Folder>
+  <Folder Name="/src/UI/">
+    <Project Path="EPizza.UI/EPizza.UI.csproj" />
+  </Folder>
+</Solution>

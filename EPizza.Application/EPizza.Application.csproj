@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="14.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="DTOs\Request\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\EPizza.Domain\EPizza.Domain.csproj" />
+	</ItemGroup>
+
+</Project>
