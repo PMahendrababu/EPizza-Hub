@@ -7,15 +7,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EPizza.Infrastructure.Repositories
 {
-    public class ItemRepository : IItemRepository
+    public class ItemRepository : BaseRepository, IItemRepository
     {
-        private readonly EPizzaDbContext _dbContext;
-        private readonly IMapper _mapper;
-
-        public ItemRepository(EPizzaDbContext dbContext, IMapper mapper)
+        public ItemRepository(
+            EPizzaDbContext dbContext, 
+            IMapper mapper) : base(dbContext, mapper)
         {
-            _dbContext = dbContext;
-            this._mapper = mapper;
         }
 
         public async Task<IEnumerable<ItemDomain>> GetItems()

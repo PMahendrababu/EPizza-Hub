@@ -4,9 +4,6 @@ using EPizza.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPizza.Infrastructure
 {
@@ -18,15 +15,17 @@ namespace EPizza.Infrastructure
             IConfiguration configuration)
         {
 
-
-
             services.AddDbContext<EPizzaDbContext>(options => options.UseSqlServer(
                 configuration.GetConnectionString("DatabaseConnection")));
 
 
-
             services.AddScoped<IItemRepository, ItemRepository>();
-
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<ITokenRepository, TokenRepository>();
+            services.AddScoped<ICartRepository, CartRepository>();
+            services.AddScoped<ICartItemRepository, CartItemRepository>();
+            services.AddScoped<IPaymentRepository, PaymentRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
 
             return services;
         }

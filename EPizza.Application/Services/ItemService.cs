@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using EPizza.Application.DTOs.Response;
-using EPizza.Domain.Interfaces.Application;
+using EPizza.Application.Interfaces;
 using EPizza.Domain.Interfaces.Repository;
 using System;
 using System.Collections.Generic;

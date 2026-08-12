@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace EPizza.Domain.Interfaces.Application
+namespace EPizza.Application.Interfaces
 {
     public interface IItemService
     {

@@ -1,3 +1,8 @@
+using EPizza.UI.RazorPay;
+using EPizza.UI.Utils;
+using EPizza.UI.Utils.TokenHelpers;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 namespace EPizza.UI
 {
     public class Program
@@ -8,6 +13,32 @@ namespace EPizza.UI
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/User/Login";
+                    options.LogoutPath = "/User/Logout";
+                });
+
+            builder.Services.AddHttpContextAccessor();
+
+            builder.Services.AddAuthorization();
+
+            builder.Services.AddTransient<ITokenService, TokenService>();
+            builder.Services.AddTransient<IRazorPayService, RazorPayService>();
+
+
+            builder.Services.AddTransient<TokenHandler>();
+
+            builder.Services.AddHttpClient(ApplicationConstant.EPizzaClientName, option =>
+            {
+                option.BaseAddress =
+                    new Uri(builder.Configuration["EPizzaAPI:BaseUrl"]!);
+                option.DefaultRequestHeaders.Add("Accept", "application/json");
+
+            })
+            .AddHttpMessageHandler<TokenHandler>();
 
             var app = builder.Build();
 
@@ -22,12 +53,13 @@ namespace EPizza.UI
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=User}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
